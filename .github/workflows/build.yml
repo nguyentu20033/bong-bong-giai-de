@@ -9,6 +9,9 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.4'
       - name: Setup Android Project & Build
         run: |
           cat << 'EOF' > settings.gradle
@@ -58,8 +61,7 @@ jobs:
           }
           EOF
 
-          gradle wrapper --gradle-version 8.4
-          ./gradlew assembleDebug
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: StealthBubble-APK
